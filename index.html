@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Room Booking Calendar</title>
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --btn: #2563eb;
+      --btn-hover: #1d4ed8;
+      --border: rgba(255,255,255,0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: linear-gradient(180deg, var(--bg), #070a10);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+    }
+
+    header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--btn);
+      color: white;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:hover { background: var(--btn-hover); }
+
+    .ghost {
+      background: transparent;
+      color: var(--text);
+    }
+    .ghost:hover { background: rgba(255,255,255,0.06); }
+
+    .card {
+      background: rgba(17,24,39,0.75);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    /* Responsive calendar frame:
+       - Uses viewport height so it fills the screen nicely
+       - Works well on iPhone/Android with dynamic toolbars */
+    .frame {
+      width: 100%;
+      height: calc(100vh - 150px);
+      min-height: 520px;
+      border: 0;
+      display: block;
+      background: white; /* Google calendar loads on white */
+    }
+
+    footer {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    /* Small screens: give a little more height */
+    @media (max-width: 640px) {
+      .frame {
+        height: calc(100vh - 170px);
+        min-height: 520px;
+      }
+      h1 { font-size: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Room Booking Calendar</h1>
+        <p class="sub">View only. Admin manages bookings.</p>
+      </div>
+
+      <div class="actions">
+        <!-- Opens the same embed link in a new tab (full screen on mobile) -->
+        <a class="btn" id="openFull" href="#" target="_blank" rel="noopener">
+          Open full screen
+        </a>
+
+        <!-- Optional: quick link to agenda view (nice on mobile) -->
+        <a class="btn ghost" id="openAgenda" href="#" target="_blank" rel="noopener">
+          Agenda view
+        </a>
+      </div>
+    </header>
+
+    <div class="card">
+      <iframe
+        id="cal"
+        class="frame"
+        title="Room Booking Calendar"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <footer>
+      Tips: If you don’t see events, the room calendars must be set to
+      <b>“Make available to public”</b> (view-only) in Google Calendar settings.
+    </footer>
+  </div>
+
+  <script>
+    // Your combined weekly embed URL (as provided)
+    const WEEK_URL =
+      "https://calendar.google.com/calendar/u/0/embed?src=6486349ba3b04d4d13710c8cb6cfb83f1911f6ae6d0231b56d018332542cb453@group.calendar.google.com&src=8b4e0aa7bebe8f41bcdb92321c6a89b6fe82d0e76691f065a46ec04ee0eeb394@group.calendar.google.com&src=8a82c4f81301809d6751527c01563832483b04eb0246274cdc2906cffeb39084@group.calendar.google.com&src=71850f1d1143710752c9c3a64bc892c9a61c3600eb8063d7c91b7bfbbf1ea631@group.calendar.google.com&mode=WEEK";
+
+    // Same calendars, but agenda mode (more readable on phones)
+    // Note: This is still /embed so it won’t prompt users to "add" the calendar.
+    const AGENDA_URL = WEEK_URL.replace("mode=WEEK", "mode=AGENDA");
+
+    // Set iframe source
+    const iframe = document.getElementById("cal");
+    iframe.src = WEEK_URL;
+
+    // Set button links
+    document.getElementById("openFull").href = WEEK_URL;
+    document.getElementById("openAgenda").href = AGENDA_URL;
+  </script>
+</body>
+</html>
